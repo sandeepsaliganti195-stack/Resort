@@ -282,16 +282,18 @@ function PageHero({ content }: { content: ResortPageContent }): ReactNode {
       <img className="scene-photo page-hero-photo" src={heroImage} alt="" />
       <span className="scene-veil page-hero-veil" aria-hidden="true" />
       <div className="page-hero-inner">
-        <div className="breadcrumbs">
-          <Link to="/">Home</Link>
-          <ChevronRight aria-hidden="true" />
-          <span>{content.eyebrow}</span>
-        </div>
-        <span className="eyebrow">{content.eyebrow}</span>
-        <h1>{content.title}</h1>
-        <p>{content.description}</p>
-        <div className="page-hero-location">
-          <MapPin aria-hidden="true" /> {content.location}
+        <div className="page-hero-panel">
+          <div className="breadcrumbs">
+            <Link to="/">Resort</Link>
+            <ChevronRight aria-hidden="true" />
+            <span>{content.eyebrow}</span>
+          </div>
+          <span className="eyebrow">{content.eyebrow}</span>
+          <h1>{content.title}</h1>
+          <p>{content.description}</p>
+          <div className="page-hero-location">
+            <MapPin aria-hidden="true" /> {content.location}
+          </div>
         </div>
       </div>
     </section>
@@ -541,23 +543,25 @@ export function HomePage(): ReactNode {
         <img className="scene-photo home-hero-photo" src={resortImages.hero} alt="" />
         <span className="scene-veil home-hero-veil" aria-hidden="true" />
         <div className="home-hero-content">
-          <span className="hero-location">
-            <MapPin aria-hidden="true" /> CHIRALA BEACH · ANDHRA PRADESH
-          </span>
-          <h1>{brandName}</h1>
-          <p className="hero-manifesto">Stay. Explore. Celebrate.</p>
-          <p className="hero-description">
-            A welcoming coastal homestay for comfortable stays, homemade food, and days shaped by the sea.
-          </p>
-          <div className="button-row">
-            <Button asChild size="lg">
-              <Link to="/stay">
-                Explore our stay <ArrowRight aria-hidden="true" />
-              </Link>
-            </Button>
-            <Button asChild size="lg" variant="outline">
-              <Link to="/trip-plans">Plan your trip</Link>
-            </Button>
+          <div className="home-hero-copy">
+            <span className="hero-location">
+              <MapPin aria-hidden="true" /> CHIRALA BEACH · ANDHRA PRADESH
+            </span>
+            <h1>{brandName}</h1>
+            <p className="hero-manifesto">Stay. Explore. Celebrate.</p>
+            <p className="hero-description">
+              A welcoming coastal homestay for comfortable stays, homemade food, and days shaped by the sea.
+            </p>
+            <div className="button-row">
+              <Button asChild size="lg">
+                <Link to="/stay">
+                  Explore our stay <ArrowRight aria-hidden="true" />
+                </Link>
+              </Button>
+              <Button asChild size="lg" variant="outline">
+                <Link to="/trip-plans">Plan your trip</Link>
+              </Button>
+            </div>
           </div>
         </div>
         <div className="hero-side-note">

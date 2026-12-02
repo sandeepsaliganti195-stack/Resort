@@ -398,35 +398,38 @@
   pointer-events: none;
 }
 
-.home-hero-veil {
+/* Keep these more specific than `.scene--photo .scene-veil` so hero overlays win */
+.home-hero.scene--photo > .home-hero-veil {
   background:
+    linear-gradient(rgba(12, 28, 36, 0.72), rgba(12, 28, 36, 0.72)),
     linear-gradient(
       105deg,
-      color-mix(in oklab, var(--deep-ocean) 88%, black) 0%,
-      color-mix(in oklab, var(--deep-ocean) 72%, transparent) 38%,
-      color-mix(in oklab, var(--deep-ocean) 48%, transparent) 58%,
-      color-mix(in oklab, var(--deep-ocean) 28%, transparent) 100%
+      rgba(8, 22, 30, 0.92) 0%,
+      rgba(8, 22, 30, 0.78) 36%,
+      rgba(8, 22, 30, 0.45) 62%,
+      rgba(8, 22, 30, 0.22) 100%
     ),
     linear-gradient(
       180deg,
-      color-mix(in oklab, var(--deep-ocean) 42%, transparent) 0%,
-      transparent 28%,
-      color-mix(in oklab, var(--deep-ocean) 55%, transparent) 100%
+      rgba(8, 22, 30, 0.35) 0%,
+      transparent 40%,
+      rgba(8, 22, 30, 0.55) 100%
     );
 }
 
-.page-hero-veil {
+.page-hero.scene--photo > .page-hero-veil {
   background:
     linear-gradient(
       105deg,
-      color-mix(in oklab, var(--cream) 94%, transparent) 0%,
-      color-mix(in oklab, var(--cream) 82%, transparent) 42%,
-      color-mix(in oklab, var(--deep-ocean) 42%, transparent) 100%
+      rgba(247, 243, 234, 0.96) 0%,
+      rgba(247, 243, 234, 0.9) 40%,
+      rgba(247, 243, 234, 0.55) 68%,
+      rgba(12, 40, 48, 0.35) 100%
     );
 }
 
-.scene--photo .scene-veil {
-  background: linear-gradient(180deg, transparent 45%, color-mix(in oklab, var(--deep-ocean) 28%, transparent) 100%);
+.scene--photo > .scene-veil:not(.home-hero-veil):not(.page-hero-veil) {
+  background: linear-gradient(180deg, transparent 40%, rgba(12, 28, 36, 0.35) 100%);
 }
 
 .home-hero-photo {
@@ -455,8 +458,16 @@
   width: min(100% - 3rem, 76rem);
   margin: 0 auto;
   padding-block: 6rem 9rem;
-  color: #f7f3ea;
-  text-shadow: 0 1px 2px color-mix(in oklab, var(--deep-ocean) 45%, transparent);
+  color: #fffaf2;
+}
+
+.home-hero-copy {
+  max-width: 36rem;
+  padding: 1.75rem 1.6rem 1.85rem;
+  border: 1px solid rgba(255, 250, 242, 0.18);
+  background: rgba(8, 22, 30, 0.72);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 1.25rem 2.5rem rgba(8, 22, 30, 0.28);
 }
 
 .hero-location,
@@ -482,29 +493,27 @@
 
 .home-hero h1 {
   max-width: 13ch;
-  margin: 1.2rem 0 0.1rem;
+  margin: 1rem 0 0.1rem;
   color: #fffaf2;
   font-family: var(--font-editorial);
-  font-size: clamp(3.8rem, 7vw, 7rem);
-  font-weight: 500;
+  font-size: clamp(3.2rem, 6.2vw, 5.8rem);
+  font-weight: 600;
   line-height: 0.98;
-  text-shadow: 0 2px 18px color-mix(in oklab, var(--deep-ocean) 55%, transparent);
 }
 
 .hero-manifesto {
   margin: 0.7rem 0 0;
   color: #fff8ee;
   font-family: var(--font-editorial);
-  font-size: clamp(1.7rem, 3vw, 2.55rem);
+  font-size: clamp(1.45rem, 2.6vw, 2.2rem);
 }
 
 .hero-description {
   max-width: 34rem;
-  margin: 1.4rem 0 1.75rem;
-  color: #f3ebe0;
+  margin: 1.15rem 0 1.5rem;
+  color: #efe6d8;
   font-size: 1.03rem;
-  line-height: 1.8;
-  text-shadow: 0 1px 10px color-mix(in oklab, var(--deep-ocean) 50%, transparent);
+  line-height: 1.75;
 }
 
 .button-row {
@@ -514,31 +523,27 @@
   gap: 0.75rem;
 }
 
-.home-hero .button-row :is(a, button) {
-  backdrop-filter: blur(8px);
-}
-
 .home-hero .button-row :is(a, button).bg-primary {
-  background: var(--cream);
-  color: var(--deep-ocean);
-  box-shadow: 0 0.5rem 1.2rem color-mix(in oklab, var(--deep-ocean) 28%, transparent);
+  background: #fffaf2;
+  color: #102832;
+  box-shadow: 0 0.5rem 1.2rem rgba(8, 22, 30, 0.28);
 }
 
 .home-hero .button-row :is(a, button).bg-primary:hover {
-  background: var(--sand);
-  color: var(--deep-ocean);
+  background: #f0e6d2;
+  color: #102832;
 }
 
 .home-hero .button-row :is(a, button).border {
-  border-color: color-mix(in oklab, var(--cream) 58%, transparent);
-  background: color-mix(in oklab, var(--deep-ocean) 28%, transparent);
-  color: var(--cream);
+  border-color: #fffaf2;
+  background: #fffaf2;
+  color: #102832;
 }
 
 .home-hero .button-row :is(a, button).border:hover {
-  background: color-mix(in oklab, var(--cream) 18%, transparent);
-  border-color: var(--cream);
-  color: var(--cream);
+  background: #f0e6d2;
+  border-color: #f0e6d2;
+  color: #102832;
 }
 
 .hero-side-note {
@@ -548,14 +553,19 @@
   z-index: 1;
   display: grid;
   gap: 0.45rem;
-  color: var(--cream);
+  padding: 0.85rem 1rem;
+  border: 1px solid color-mix(in oklab, #fffaf2 28%, transparent);
+  background: color-mix(in oklab, var(--deep-ocean) 55%, transparent);
+  color: #fffaf2;
   font-size: 0.62rem;
   font-weight: 600;
   letter-spacing: 0.1em;
+  backdrop-filter: blur(8px);
+  text-shadow: none;
 }
 
 .hero-side-note span:first-child {
-  color: var(--sand);
+  color: #f0e6d2;
   font-family: var(--font-editorial);
   font-size: 1.65rem;
 }
@@ -884,16 +894,16 @@
 
 .plan-band-inner :is(a, button).border,
 .explore-band :is(a, button).border {
-  border-color: color-mix(in oklab, var(--cream) 46%, transparent);
-  background: color-mix(in oklab, var(--deep-ocean) 22%, transparent);
-  color: var(--cream);
+  border-color: #fffaf2;
+  background: #fffaf2;
+  color: #102832;
 }
 
 .plan-band-inner :is(a, button).border:hover,
 .explore-band :is(a, button).border:hover {
-  background: color-mix(in oklab, var(--cream) 16%, transparent);
-  border-color: var(--cream);
-  color: var(--cream);
+  background: #f0e6d2;
+  border-color: #f0e6d2;
+  color: #102832;
 }
 
 .plan-band-cards {
@@ -1045,6 +1055,32 @@
   width: min(100% - 3rem, 76rem);
   margin: 0 auto;
   padding-block: 4.5rem;
+}
+
+.page-hero-panel {
+  max-width: 40rem;
+  padding: 1.5rem 1.45rem 1.6rem;
+  border: 1px solid color-mix(in oklab, var(--deep-ocean) 10%, transparent);
+  background: rgba(247, 243, 234, 0.92);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 1rem 2rem rgba(16, 40, 48, 0.12);
+}
+
+.page-hero-panel .eyebrow,
+.page-hero-panel h1,
+.page-hero-panel > p,
+.page-hero-panel .page-hero-location,
+.page-hero-panel .breadcrumbs,
+.page-hero-panel .breadcrumbs a {
+  color: var(--deep-ocean);
+}
+
+.page-hero-panel > p {
+  color: color-mix(in oklab, var(--deep-ocean) 78%, var(--charcoal));
+}
+
+.page-hero-panel .page-hero-location {
+  color: var(--palm);
 }
 
 .page-hero .scene-label {
@@ -1425,26 +1461,26 @@
 }
 
 .final-callout :is(a, button).bg-primary {
-  background: var(--cream);
-  color: var(--deep-ocean);
+  background: #fffaf2;
+  color: #102832;
   box-shadow: none;
 }
 
 .final-callout :is(a, button).bg-primary:hover {
-  background: var(--sand);
-  color: var(--deep-ocean);
+  background: #f0e6d2;
+  color: #102832;
 }
 
 .final-callout :is(a, button).border {
-  border-color: color-mix(in oklab, var(--white) 55%, transparent);
+  border-color: #fffaf2;
   background: transparent;
-  color: var(--white);
+  color: #fffaf2;
 }
 
 .final-callout :is(a, button).border:hover {
-  background: color-mix(in oklab, var(--white) 14%, transparent);
-  border-color: var(--white);
-  color: var(--white);
+  background: rgba(255, 250, 242, 0.14);
+  border-color: #fffaf2;
+  color: #fffaf2;
 }
 
 .booking-wizard-section {
@@ -1872,15 +1908,15 @@
 }
 
 .footer-contact :is(a, button).border {
-  border-color: color-mix(in oklab, var(--cream) 44%, transparent);
-  background: transparent;
-  color: var(--cream);
+  border-color: #fffaf2;
+  background: #fffaf2;
+  color: #102832;
 }
 
 .footer-contact :is(a, button).border:hover {
-  background: color-mix(in oklab, var(--cream) 12%, transparent);
-  border-color: var(--cream);
-  color: var(--white);
+  background: #f0e6d2;
+  border-color: #f0e6d2;
+  color: #102832;
 }
 
 .footer-bottom {
@@ -2036,26 +2072,49 @@
 
   .home-hero {
     min-height: 42rem;
-    align-items: flex-start;
-    background: linear-gradient(166deg, var(--cream) 0%, var(--sand) 55%, var(--ocean) 56%, var(--deep-ocean) 100%);
+    align-items: flex-end;
+    background: var(--deep-ocean);
+  }
+
+  .home-hero.scene--photo > .home-hero-veil {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(8, 22, 30, 0.28) 0%,
+        rgba(8, 22, 30, 0.55) 40%,
+        rgba(8, 22, 30, 0.88) 100%
+      );
   }
 
   .home-hero-content {
-    padding-block: 5.6rem 12rem;
+    padding-block: 5.6rem 7.5rem;
+    color: #fffaf2;
+  }
+
+  .home-hero-copy {
+    max-width: none;
+    padding: 1.25rem 1.1rem 1.35rem;
   }
 
   .home-hero h1 {
-    font-size: clamp(3.4rem, 16vw, 5rem);
+    font-size: clamp(2.8rem, 12vw, 4.2rem);
+    color: #fffaf2;
   }
 
   .hero-description {
     max-width: 28rem;
+    color: #efe6d8;
     font-size: 0.9rem;
+  }
+
+  .page-hero-panel {
+    max-width: none;
+    padding: 1.2rem 1.05rem 1.3rem;
   }
 
   .hero-side-note {
     right: 1rem;
-    bottom: 2.2rem;
+    bottom: 1.2rem;
   }
 
   .booking-strip-section {
