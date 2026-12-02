@@ -55,7 +55,7 @@
 :root {
   --radius: 0.25rem;
   --font-editorial: "Playfair Display", Georgia, serif;
-  --font-body: "Inter", Arial, sans-serif;
+  --font-body: "Figtree", "Segoe UI", sans-serif;
   --sand: oklch(0.953 0.014 84.6);
   --cream: oklch(0.979 0.008 91.5);
   --ocean: oklch(0.535 0.086 199.1);
@@ -262,6 +262,42 @@
   flex: 0 0 auto;
 }
 
+.resort-site :is(a, button).inline-flex {
+  border-radius: 0.2rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.resort-site :is(a, button).bg-primary {
+  background: var(--ocean);
+  color: var(--white);
+  box-shadow: 0 0.45rem 1.1rem color-mix(in oklab, var(--ocean) 28%, transparent);
+}
+
+.resort-site :is(a, button).bg-primary:hover {
+  background: color-mix(in oklab, var(--ocean) 82%, var(--deep-ocean));
+  box-shadow: 0 0.55rem 1.25rem color-mix(in oklab, var(--ocean) 34%, transparent);
+}
+
+.resort-site :is(a, button).border {
+  border-color: color-mix(in oklab, var(--deep-ocean) 22%, transparent);
+  background: color-mix(in oklab, var(--cream) 72%, transparent);
+  color: var(--deep-ocean);
+  box-shadow: none;
+}
+
+.resort-site :is(a, button).border:hover {
+  background: var(--sand);
+  border-color: color-mix(in oklab, var(--ocean) 45%, transparent);
+  color: var(--deep-ocean);
+}
+
 .header-booking svg,
 .button-row svg,
 .text-link svg {
@@ -326,7 +362,7 @@
   min-height: min(48rem, 82svh);
   align-items: center;
   overflow: hidden;
-  background: linear-gradient(168deg, var(--cream) 0%, var(--sand) 53%, var(--ocean) 54%, var(--deep-ocean) 100%);
+  background: var(--deep-ocean);
 }
 
 .home-hero::before,
@@ -338,7 +374,79 @@
 }
 
 .home-hero::before {
-  background: linear-gradient(90deg, color-mix(in oklab, var(--cream) 74%, transparent), color-mix(in oklab, var(--cream) 12%, transparent) 73%, transparent);
+  display: none;
+}
+
+.home-hero-photo,
+.page-hero-photo,
+.scene-photo,
+.map-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.scene-veil,
+.home-hero-veil,
+.page-hero-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.home-hero-veil {
+  background:
+    linear-gradient(
+      105deg,
+      color-mix(in oklab, var(--deep-ocean) 88%, black) 0%,
+      color-mix(in oklab, var(--deep-ocean) 72%, transparent) 38%,
+      color-mix(in oklab, var(--deep-ocean) 48%, transparent) 58%,
+      color-mix(in oklab, var(--deep-ocean) 28%, transparent) 100%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--deep-ocean) 42%, transparent) 0%,
+      transparent 28%,
+      color-mix(in oklab, var(--deep-ocean) 55%, transparent) 100%
+    );
+}
+
+.page-hero-veil {
+  background:
+    linear-gradient(
+      105deg,
+      color-mix(in oklab, var(--cream) 94%, transparent) 0%,
+      color-mix(in oklab, var(--cream) 82%, transparent) 42%,
+      color-mix(in oklab, var(--deep-ocean) 42%, transparent) 100%
+    );
+}
+
+.scene--photo .scene-veil {
+  background: linear-gradient(180deg, transparent 45%, color-mix(in oklab, var(--deep-ocean) 28%, transparent) 100%);
+}
+
+.home-hero-photo {
+  animation: hero-drift 28s ease-in-out infinite alternate;
+}
+
+@keyframes hero-drift {
+  from {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: scale(1.1) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero-photo {
+    animation: none;
+  }
 }
 
 .home-hero-content {
@@ -347,7 +455,8 @@
   width: min(100% - 3rem, 76rem);
   margin: 0 auto;
   padding-block: 6rem 9rem;
-  color: var(--deep-ocean);
+  color: #f7f3ea;
+  text-shadow: 0 1px 2px color-mix(in oklab, var(--deep-ocean) 45%, transparent);
 }
 
 .hero-location,
@@ -361,6 +470,10 @@
   letter-spacing: 0.08em;
 }
 
+.home-hero .hero-location {
+  color: #f0e6d2;
+}
+
 .hero-location svg,
 .page-hero-location svg {
   width: 0.95rem;
@@ -370,14 +483,17 @@
 .home-hero h1 {
   max-width: 13ch;
   margin: 1.2rem 0 0.1rem;
+  color: #fffaf2;
   font-family: var(--font-editorial);
   font-size: clamp(3.8rem, 7vw, 7rem);
   font-weight: 500;
   line-height: 0.98;
+  text-shadow: 0 2px 18px color-mix(in oklab, var(--deep-ocean) 55%, transparent);
 }
 
 .hero-manifesto {
   margin: 0.7rem 0 0;
+  color: #fff8ee;
   font-family: var(--font-editorial);
   font-size: clamp(1.7rem, 3vw, 2.55rem);
 }
@@ -385,9 +501,10 @@
 .hero-description {
   max-width: 34rem;
   margin: 1.4rem 0 1.75rem;
-  color: color-mix(in oklab, var(--deep-ocean) 82%, var(--cream));
+  color: #f3ebe0;
   font-size: 1.03rem;
   line-height: 1.8;
+  text-shadow: 0 1px 10px color-mix(in oklab, var(--deep-ocean) 50%, transparent);
 }
 
 .button-row {
@@ -397,10 +514,31 @@
   gap: 0.75rem;
 }
 
-.home-hero .button-row .outline {
-  border-color: color-mix(in oklab, var(--deep-ocean) 34%, transparent);
-  background: color-mix(in oklab, var(--cream) 48%, transparent);
+.home-hero .button-row :is(a, button) {
+  backdrop-filter: blur(8px);
+}
+
+.home-hero .button-row :is(a, button).bg-primary {
+  background: var(--cream);
   color: var(--deep-ocean);
+  box-shadow: 0 0.5rem 1.2rem color-mix(in oklab, var(--deep-ocean) 28%, transparent);
+}
+
+.home-hero .button-row :is(a, button).bg-primary:hover {
+  background: var(--sand);
+  color: var(--deep-ocean);
+}
+
+.home-hero .button-row :is(a, button).border {
+  border-color: color-mix(in oklab, var(--cream) 58%, transparent);
+  background: color-mix(in oklab, var(--deep-ocean) 28%, transparent);
+  color: var(--cream);
+}
+
+.home-hero .button-row :is(a, button).border:hover {
+  background: color-mix(in oklab, var(--cream) 18%, transparent);
+  border-color: var(--cream);
+  color: var(--cream);
 }
 
 .hero-side-note {
@@ -600,7 +738,7 @@
   max-width: 47rem;
 }
 
-.section-heading--row .outline {
+.section-heading--row :is(a, button).border {
   flex: 0 0 auto;
   margin-bottom: 0.4rem;
 }
@@ -744,9 +882,17 @@
   color: var(--terracotta);
 }
 
-.plan-band-inner .outline,
-.explore-band .outline {
+.plan-band-inner :is(a, button).border,
+.explore-band :is(a, button).border {
   border-color: color-mix(in oklab, var(--cream) 46%, transparent);
+  background: color-mix(in oklab, var(--deep-ocean) 22%, transparent);
+  color: var(--cream);
+}
+
+.plan-band-inner :is(a, button).border:hover,
+.explore-band :is(a, button).border:hover {
+  background: color-mix(in oklab, var(--cream) 16%, transparent);
+  border-color: var(--cream);
   color: var(--cream);
 }
 
@@ -1069,6 +1215,22 @@
   background: repeating-linear-gradient(0deg, transparent 0 2.4rem, color-mix(in oklab, var(--palm) 16%, transparent) 2.4rem 2.48rem), repeating-linear-gradient(90deg, transparent 0 3.2rem, color-mix(in oklab, var(--palm) 16%, transparent) 3.2rem 3.28rem), var(--sand);
 }
 
+.map-art--photo {
+  background: var(--deep-ocean);
+}
+
+.map-art--photo::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(180deg, transparent 40%, color-mix(in oklab, var(--deep-ocean) 55%, transparent));
+  pointer-events: none;
+}
+
+.map-directions {
+  margin-top: 1.25rem;
+}
+
 .map-coastline {
   position: absolute;
   top: -14%;
@@ -1082,6 +1244,7 @@
 
 .map-pin {
   position: absolute;
+  z-index: 2;
   top: 42%;
   left: 51%;
   display: grid;
@@ -1107,8 +1270,14 @@
 }
 
 .map-label {
+  z-index: 2;
   top: calc(42% + 3.1rem);
   left: 48%;
+}
+
+.map-art--photo .map-label {
+  color: var(--cream);
+  text-shadow: 0 1px 8px color-mix(in oklab, var(--deep-ocean) 55%, transparent);
 }
 
 .map-watermark {
@@ -1255,8 +1424,26 @@
   margin-top: 1.5rem;
 }
 
-.final-callout .outline {
+.final-callout :is(a, button).bg-primary {
+  background: var(--cream);
+  color: var(--deep-ocean);
+  box-shadow: none;
+}
+
+.final-callout :is(a, button).bg-primary:hover {
+  background: var(--sand);
+  color: var(--deep-ocean);
+}
+
+.final-callout :is(a, button).border {
   border-color: color-mix(in oklab, var(--white) 55%, transparent);
+  background: transparent;
+  color: var(--white);
+}
+
+.final-callout :is(a, button).border:hover {
+  background: color-mix(in oklab, var(--white) 14%, transparent);
+  border-color: var(--white);
   color: var(--white);
 }
 
@@ -1570,32 +1757,42 @@
 }
 
 .scene::before {
-  z-index: -1;
-  background-image: linear-gradient(0deg, color-mix(in oklab, var(--deep-ocean) 16%, transparent), transparent 58%), repeating-linear-gradient(172deg, transparent 0 2.5rem, color-mix(in oklab, var(--white) 18%, transparent) 2.5rem 2.56rem);
+  display: none;
 }
 
-.scene--stay {
-  background: linear-gradient(154deg, var(--sand) 0%, color-mix(in oklab, var(--terracotta) 30%, var(--sand)) 46%, color-mix(in oklab, var(--palm) 63%, var(--deep-ocean)) 100%);
+.scene--photo {
+  background: var(--deep-ocean);
 }
 
-.scene--food {
-  background: linear-gradient(140deg, color-mix(in oklab, var(--terracotta) 36%, var(--cream)) 0%, var(--sand) 45%, color-mix(in oklab, var(--palm) 52%, var(--deep-ocean)) 100%);
+.scene--photo .scene-photo {
+  transition: transform 700ms ease;
 }
 
-.scene--coast {
-  background: linear-gradient(162deg, var(--cream) 0%, color-mix(in oklab, var(--sand) 70%, var(--terracotta)) 38%, var(--ocean) 39%, var(--deep-ocean) 100%);
+.resort-card:hover .scene--photo .scene-photo,
+.gallery-preview-grid .scene--photo:hover .scene-photo,
+.editorial-split .scene--photo:hover .scene-photo,
+.introduction-grid .scene--photo:hover .scene-photo {
+  transform: scale(1.04);
 }
 
-.scene--celebration {
-  background: linear-gradient(142deg, color-mix(in oklab, var(--terracotta) 45%, var(--cream)) 0%, var(--sand) 42%, color-mix(in oklab, var(--ocean) 66%, var(--deep-ocean)) 100%);
+@media (prefers-reduced-motion: reduce) {
+  .scene--photo .scene-photo,
+  .resort-card:hover .scene--photo .scene-photo,
+  .gallery-preview-grid .scene--photo:hover .scene-photo,
+  .editorial-split .scene--photo:hover .scene-photo,
+  .introduction-grid .scene--photo:hover .scene-photo {
+    transition: none;
+    transform: none;
+  }
 }
 
-.scene--room {
-  background: linear-gradient(145deg, var(--cream) 0%, color-mix(in oklab, var(--terracotta) 22%, var(--sand)) 45%, color-mix(in oklab, var(--palm) 48%, var(--deep-ocean)) 100%);
-}
-
+.scene--stay,
+.scene--food,
+.scene--coast,
+.scene--celebration,
+.scene--room,
 .scene--cafe {
-  background: linear-gradient(155deg, color-mix(in oklab, var(--terracotta) 40%, var(--cream)) 0%, var(--sand) 40%, color-mix(in oklab, var(--deep-ocean) 80%, var(--palm)) 100%);
+  background: var(--deep-ocean);
 }
 
 .site-footer {
@@ -1674,9 +1871,16 @@
   color: var(--white);
 }
 
-.footer-contact .outline {
+.footer-contact :is(a, button).border {
   border-color: color-mix(in oklab, var(--cream) 44%, transparent);
+  background: transparent;
   color: var(--cream);
+}
+
+.footer-contact :is(a, button).border:hover {
+  background: color-mix(in oklab, var(--cream) 12%, transparent);
+  border-color: var(--cream);
+  color: var(--white);
 }
 
 .footer-bottom {

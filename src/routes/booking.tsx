@@ -1,22 +1,24 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { BookingPage, SiteLayout } from "@/components/resort/site";
-import { getPageHead } from "@/components/resort/site-data";
+import { brandName, resortImages } from "@/components/resort/site-data";
 
 export const Route = createFileRoute("/booking")({
   head: () => ({
     meta: [
-      { title: "Booking Preview | Resort Name, Chirala Beach" },
+      { title: `Plan your stay | ${brandName}, Chirala Beach` },
       {
         name: "description",
-        content: "Preview a frontend-only stay enquiry flow for Resort Name. No reservation, payment, or live availability check is made.",
+        content: `Plan a coastal stay at ${brandName}. Share dates and preferences, then enquire for availability and a quote.`,
       },
-      { property: "og:title", content: "Booking Preview | Resort Name, Chirala Beach" },
+      { property: "og:title", content: `Plan your stay | ${brandName}, Chirala Beach` },
       {
         property: "og:description",
-        content: "Preview a frontend-only stay enquiry flow for Resort Name. No reservation, payment, or live availability check is made.",
+        content: `Plan a coastal stay at ${brandName}. Share dates and preferences, then enquire for availability and a quote.`,
       },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: resortImages.property },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: resortImages.property },
     ],
   }),
   component: BookingRoute,

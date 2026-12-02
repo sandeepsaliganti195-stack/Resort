@@ -15,4 +15,9 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  // Render sets NITRO_PRESET=render_com; this pins Node output for local/prod Render builds.
+  // Inside Lovable, LOVABLE_NITRO_PRESET still wins for their Cloudflare pipeline.
+  nitro: {
+    preset: process.env["NITRO_PRESET"] ?? "node-server",
+  },
 });

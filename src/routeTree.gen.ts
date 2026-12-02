@@ -19,6 +19,7 @@ import { Route as ExperiencesRouteImport } from './routes/experiences'
 import { Route as ExploreRouteImport } from './routes/explore'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as GalleryRouteImport } from './routes/gallery'
+import { Route as HealthRouteImport } from './routes/health'
 import { Route as StayRouteImport } from './routes/stay'
 import { Route as TripPlansRouteImport } from './routes/trip-plans'
 
@@ -72,6 +73,11 @@ const GalleryRoute = GalleryRouteImport.update({
   path: '/gallery',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HealthRoute = HealthRouteImport.update({
+  id: '/health',
+  path: '/health',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StayRoute = StayRouteImport.update({
   id: '/stay',
   path: '/stay',
@@ -94,6 +100,7 @@ export interface FileRoutesByFullPath {
   '/explore': typeof ExploreRoute
   '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
+  '/health': typeof HealthRoute
   '/stay': typeof StayRoute
   '/trip-plans': typeof TripPlansRoute
 }
@@ -108,6 +115,7 @@ export interface FileRoutesByTo {
   '/explore': typeof ExploreRoute
   '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
+  '/health': typeof HealthRoute
   '/stay': typeof StayRoute
   '/trip-plans': typeof TripPlansRoute
 }
@@ -123,6 +131,7 @@ export interface FileRoutesById {
   '/explore': typeof ExploreRoute
   '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
+  '/health': typeof HealthRoute
   '/stay': typeof StayRoute
   '/trip-plans': typeof TripPlansRoute
 }
@@ -139,6 +148,7 @@ export interface FileRouteTypes {
     | '/explore'
     | '/faq'
     | '/gallery'
+    | '/health'
     | '/stay'
     | '/trip-plans'
   fileRoutesByTo: FileRoutesByTo
@@ -153,6 +163,7 @@ export interface FileRouteTypes {
     | '/explore'
     | '/faq'
     | '/gallery'
+    | '/health'
     | '/stay'
     | '/trip-plans'
   id:
@@ -167,6 +178,7 @@ export interface FileRouteTypes {
     | '/explore'
     | '/faq'
     | '/gallery'
+    | '/health'
     | '/stay'
     | '/trip-plans'
   fileRoutesById: FileRoutesById
@@ -182,6 +194,7 @@ export interface RootRouteChildren {
   ExploreRoute: typeof ExploreRoute
   FaqRoute: typeof FaqRoute
   GalleryRoute: typeof GalleryRoute
+  HealthRoute: typeof HealthRoute
   StayRoute: typeof StayRoute
   TripPlansRoute: typeof TripPlansRoute
 }
@@ -258,6 +271,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GalleryRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/health': {
+      id: '/health'
+      path: '/health'
+      fullPath: '/health'
+      preLoaderRoute: typeof HealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/stay': {
       id: '/stay'
       path: '/stay'
@@ -286,6 +306,7 @@ const rootRouteChildren: RootRouteChildren = {
   ExploreRoute: ExploreRoute,
   FaqRoute: FaqRoute,
   GalleryRoute: GalleryRoute,
+  HealthRoute: HealthRoute,
   StayRoute: StayRoute,
   TripPlansRoute: TripPlansRoute,
 }

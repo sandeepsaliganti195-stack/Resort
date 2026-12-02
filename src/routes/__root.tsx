@@ -81,27 +81,28 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Resort Name | Chirala Beach Homestay" },
+      { title: "Chirala Coast | Beach Homestay" },
       {
         name: "description",
         content: "A coastal homestay in Chirala, Andhra Pradesh, for relaxed stays, homemade dining, and beachside experiences.",
       },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Resort Name | Chirala Beach Homestay" },
+      { name: "author", content: "Chirala Coast Homestay" },
+      { property: "og:title", content: "Chirala Coast | Beach Homestay" },
       {
         property: "og:description",
         content: "A coastal homestay in Chirala, Andhra Pradesh, for relaxed stays, homemade dining, and beachside experiences.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: "/images/hero-coast.jpg" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:image", content: "/images/hero-coast.jpg" },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap",
       },
       {
         rel: "stylesheet",

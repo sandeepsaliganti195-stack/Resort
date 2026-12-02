@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=https://render.com/schema/render.yaml.json
+# Chirala Coast Homestay — Render Blueprint
+#
+# In the Render dashboard:
+# 1. New → Blueprint (or Web Service)
+# 2. Connect this repo
+# 3. If the service root is the monorepo, set Root Directory to:
+#    website/screenshot-to-story-0221
+# 4. Deploy — health check is GET /health
+
+services:
+  - type: web
+    name: chirala-coast
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NITRO_PRESET
+        value: render_com
+      - key: HOST
+        value: 0.0.0.0
+      - key: NODE_ENV
+        value: production
