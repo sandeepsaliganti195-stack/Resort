@@ -20,4 +20,12 @@ export default defineConfig({
   nitro: {
     preset: process.env["NITRO_PRESET"] ?? "node-server",
   },
+  vite: {
+    server: {
+      allowedHosts: ["resort-byme.onrender.com", ".onrender.com"],
+    },
+    preview: {
+      allowedHosts: ["resort-byme.onrender.com", ".onrender.com"],
+    },
+  },
 });

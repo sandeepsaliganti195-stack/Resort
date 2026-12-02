@@ -543,25 +543,23 @@ export function HomePage(): ReactNode {
         <img className="scene-photo home-hero-photo" src={resortImages.hero} alt="" />
         <span className="scene-veil home-hero-veil" aria-hidden="true" />
         <div className="home-hero-content">
-          <div className="home-hero-copy">
-            <span className="hero-location">
-              <MapPin aria-hidden="true" /> CHIRALA BEACH · ANDHRA PRADESH
-            </span>
-            <h1>{brandName}</h1>
-            <p className="hero-manifesto">Stay. Explore. Celebrate.</p>
-            <p className="hero-description">
-              A welcoming coastal homestay for comfortable stays, homemade food, and days shaped by the sea.
-            </p>
-            <div className="button-row">
-              <Button asChild size="lg">
-                <Link to="/stay">
-                  Explore our stay <ArrowRight aria-hidden="true" />
-                </Link>
-              </Button>
-              <Button asChild size="lg" variant="outline">
-                <Link to="/trip-plans">Plan your trip</Link>
-              </Button>
-            </div>
+          <span className="hero-location">
+            <MapPin aria-hidden="true" /> CHIRALA BEACH · ANDHRA PRADESH
+          </span>
+          <h1>{brandName}</h1>
+          <p className="hero-manifesto">Stay. Explore. Celebrate.</p>
+          <p className="hero-description">
+            A welcoming coastal homestay for comfortable stays, homemade food, and days shaped by the sea.
+          </p>
+          <div className="button-row">
+            <Button asChild size="lg">
+              <Link to="/stay">
+                Explore our stay <ArrowRight aria-hidden="true" />
+              </Link>
+            </Button>
+            <Button asChild size="lg" variant="outline">
+              <Link to="/trip-plans">Plan your trip</Link>
+            </Button>
           </div>
         </div>
         <div className="hero-side-note">

@@ -399,21 +399,22 @@
   pointer-events: none;
 }
 
-/* Keep these more specific than `.scene--photo .scene-veil` so hero overlays win */
+/* Soft full-bleed scrim — no glass card; left side darker for readable type */
 .home-hero.scene--photo > .home-hero-veil {
   background:
     linear-gradient(
-      105deg,
-      rgba(8, 22, 30, 0.78) 0%,
-      rgba(8, 22, 30, 0.52) 34%,
-      rgba(8, 22, 30, 0.22) 62%,
-      rgba(8, 22, 30, 0.12) 100%
+      100deg,
+      rgba(8, 22, 30, 0.82) 0%,
+      rgba(8, 22, 30, 0.68) 28%,
+      rgba(8, 22, 30, 0.38) 52%,
+      rgba(8, 22, 30, 0.16) 72%,
+      rgba(8, 22, 30, 0.08) 100%
     ),
     linear-gradient(
       180deg,
-      rgba(8, 22, 30, 0.28) 0%,
-      transparent 42%,
-      rgba(8, 22, 30, 0.42) 100%
+      rgba(8, 22, 30, 0.22) 0%,
+      transparent 38%,
+      rgba(8, 22, 30, 0.35) 100%
     );
 }
 
@@ -456,19 +457,11 @@
 .home-hero-content {
   position: relative;
   z-index: 2;
-  width: min(100% - 3rem, 76rem);
-  margin: 0 auto;
+  width: min(100% - 3rem, 36rem);
+  max-width: min(100% - 3rem, 76rem);
+  margin: 0 0 0 max(1.5rem, calc((100vw - 76rem) / 2));
   padding-block: 6rem 9rem;
   color: #fffaf2;
-}
-
-.home-hero-copy {
-  max-width: 36rem;
-  padding: 1.75rem 1.6rem 1.85rem;
-  border: 1px solid rgba(255, 250, 242, 0.18);
-  background: rgba(8, 22, 30, 0.72);
-  backdrop-filter: blur(14px);
-  box-shadow: 0 1.25rem 2.5rem rgba(8, 22, 30, 0.28);
 }
 
 .hero-location,
@@ -483,7 +476,8 @@
 }
 
 .home-hero .hero-location {
-  color: #f0e6d2;
+  color: #f3ebe0;
+  text-shadow: 0 1px 10px rgba(8, 22, 30, 0.45);
 }
 
 .hero-location svg,
@@ -497,30 +491,33 @@
   margin: 1rem 0 0.1rem;
   color: #fffaf2;
   font-family: var(--font-editorial);
-  font-size: clamp(3.2rem, 6.2vw, 5.8rem);
+  font-size: clamp(3.4rem, 6.8vw, 6.4rem);
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 0.98;
+  text-shadow: 0 2px 24px rgba(8, 22, 30, 0.55);
 }
 
 .hero-manifesto {
   margin: 0.7rem 0 0;
   color: #fff8ee;
   font-family: var(--font-editorial);
-  font-size: clamp(1.45rem, 2.6vw, 2.2rem);
+  font-size: clamp(1.55rem, 2.8vw, 2.4rem);
   font-weight: 500;
   font-style: italic;
   letter-spacing: -0.01em;
+  text-shadow: 0 2px 18px rgba(8, 22, 30, 0.5);
 }
 
 .hero-description {
   max-width: 34rem;
   margin: 1.15rem 0 1.5rem;
-  color: #efe6d8;
+  color: #f3ebe0;
   font-family: var(--font-body);
   font-size: 1.03rem;
   font-weight: 400;
   line-height: 1.75;
+  text-shadow: 0 1px 14px rgba(8, 22, 30, 0.55);
 }
 
 .button-row {
@@ -559,16 +556,12 @@
   bottom: 3.5rem;
   z-index: 2;
   display: grid;
-  gap: 0.45rem;
-  padding: 0.85rem 1rem;
-  border: 1px solid color-mix(in oklab, #fffaf2 28%, transparent);
-  background: color-mix(in oklab, var(--deep-ocean) 55%, transparent);
+  gap: 0.35rem;
   color: #fffaf2;
   font-size: 0.62rem;
   font-weight: 600;
   letter-spacing: 0.1em;
-  backdrop-filter: blur(8px);
-  text-shadow: none;
+  text-shadow: 0 1px 12px rgba(8, 22, 30, 0.65);
 }
 
 .hero-side-note span:first-child {
@@ -2087,20 +2080,16 @@
     background:
       linear-gradient(
         180deg,
-        rgba(8, 22, 30, 0.28) 0%,
-        rgba(8, 22, 30, 0.55) 40%,
-        rgba(8, 22, 30, 0.88) 100%
+        rgba(8, 22, 30, 0.2) 0%,
+        rgba(8, 22, 30, 0.48) 42%,
+        rgba(8, 22, 30, 0.82) 100%
       );
   }
 
   .home-hero-content {
+    margin-inline: auto;
     padding-block: 5.6rem 7.5rem;
     color: #fffaf2;
-  }
-
-  .home-hero-copy {
-    max-width: none;
-    padding: 1.25rem 1.1rem 1.35rem;
   }
 
   .home-hero h1 {
@@ -2110,7 +2099,7 @@
 
   .hero-description {
     max-width: 28rem;
-    color: #efe6d8;
+    color: #f3ebe0;
     font-size: 0.9rem;
   }
 
