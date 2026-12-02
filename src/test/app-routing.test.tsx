@@ -14,4 +14,27 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it("matches all twelve resort pages", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    const paths = [
+      "/",
+      "/stay",
+      "/experiences",
+      "/trip-plans",
+      "/dining",
+      "/celebrations",
+      "/explore",
+      "/gallery",
+      "/booking",
+      "/contact",
+      "/about",
+      "/faq",
+    ];
+
+    for (const path of paths) {
+      const matches = router.matchRoutes(path);
+      expect(matches.at(-1)?.routeId, `Expected ${path} to match a page`).not.toBe(rootRouteId);
+    }
+  });
 });

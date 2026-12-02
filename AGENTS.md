@@ -52,3 +52,7 @@ belong to this project, so change one only when the user asks for a different
 standard. Only Oxlint loads `tools/oxlint/`, `@cloudflare/oxlint-config`,
 `@oxlint/plugins` and `oxlint-tsgolint`, so keep them even when a tool reports
 them unused.
+
+## Resort Website Structure
+
+- Keep each public resort page as a file-based route with its own metadata, while consolidating shared resort presentation and editable content under `src/components/resort`; this keeps navigation consistent without collapsing distinct pages.
