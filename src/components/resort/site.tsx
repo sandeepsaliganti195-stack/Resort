@@ -634,7 +634,7 @@ export function HomePage(): ReactNode {
               A little about us <ArrowRight aria-hidden="true" />
             </Link>
           </div>
-          <Scene variant="stay" label="Homestay setting" image={resortImages.property} />
+          <Scene variant="stay" label="Chirala coastal stay" image={resortImages.property} />
         </div>
       </section>
 
@@ -779,7 +779,7 @@ export function HomePage(): ReactNode {
             title: "Gather with your people",
             description: "Share the guest count, date, and special requirements in advance.",
             scene: "stay",
-            image: resortImages.property,
+            image: resortImages.homestay,
           },
         ]}
         link="/celebrations"
@@ -948,7 +948,7 @@ function BookingStepContent({ step }: { step: number }): ReactNode {
         <h2>A sample stay to discuss.</h2>
         <p className="demo-notice">Illustrative preview — final availability is confirmed by the team.</p>
         <article className="sample-result">
-          <Scene variant="stay" label="Homestay preview" image={resortImages.property} />
+          <Scene variant="stay" label="Homestay preview" image={resortImages.homestay} />
           <div>
             <span className="status-tag status-tag--available">Whole-home stay</span>
             <h3>Three-bedroom beachside homestay</h3>
@@ -1104,7 +1104,7 @@ export function BookingPage(): ReactNode {
           description:
             "A guided stay planner. Share your preferences, then enquire — we confirm availability and pricing personally.",
           location: "Enquiry-led · Quote on request",
-          heroImage: resortImages.property,
+          heroImage: resortImages.homestay,
           sections: [],
         }}
       />

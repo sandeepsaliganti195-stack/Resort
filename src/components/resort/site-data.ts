@@ -10,6 +10,7 @@ export const resortImages = {
   hero: "/images/hero-coast.jpg",
   pageHero: "/images/page-hero.jpg",
   property: "/images/property.jpg",
+  homestay: "/images/homestay.jpg",
   stay: "/images/stay-interior.jpg",
   bedroom: "/images/bedroom.jpg",
   bathroom: "/images/bathroom.jpg",
@@ -27,7 +28,7 @@ export const resortImages = {
 export type SceneVariant = "stay" | "food" | "coast" | "celebration" | "room" | "cafe";
 
 export const sceneImageMap: Record<SceneVariant, string> = {
-  stay: resortImages.property,
+  stay: resortImages.homestay,
   food: resortImages.food,
   coast: resortImages.coast,
   celebration: resortImages.celebration,
@@ -158,7 +159,7 @@ export const resortPages: Record<ResortPageKey, ResortPageContent> = {
     title: "Room to slow down.",
     description: "A three-bedroom beachside homestay with relaxed shared spaces and the essentials for a comfortable coastal visit.",
     location: brandLocation,
-    heroImage: resortImages.property,
+    heroImage: resortImages.homestay,
     sections: [
       {
         eyebrow: "The homestay",
@@ -199,7 +200,7 @@ export const resortPages: Record<ResortPageKey, ResortPageContent> = {
         title: "The comforts that are here",
         description: "Thoughtful essentials, plus shared places to gather and unwind.",
         cards: [
-          { title: "Three bedrooms", description: "A whole-home setting for groups and families.", scene: "stay", image: resortImages.property },
+          { title: "Three bedrooms", description: "A whole-home setting for groups and families.", scene: "stay", image: resortImages.homestay },
           { title: "Balcony & shared spaces", description: "Take a slower moment between beach plans.", scene: "coast", image: resortImages.balcony },
           { title: "Everyday comforts", description: "Air conditioning and bathroom heaters for a comfortable stay.", scene: "room", image: resortImages.bathroom },
           { title: "Separate kitchen", description: "A dedicated kitchen space, with grocery arrangements available by enquiry.", scene: "food", image: resortImages.food },
@@ -630,7 +631,7 @@ export const resortPages: Record<ResortPageKey, ResortPageContent> = {
         title: "Spaces, meals, and moments",
         description: "A visual walk through the property, food, and experiences nearby.",
         cards: [
-          { title: "Property", description: "Exterior and shared spaces by the coast.", scene: "stay", image: resortImages.property },
+          { title: "Property", description: "Exterior and shared spaces by the coast.", scene: "stay", image: resortImages.homestay },
           { title: "Bedrooms", description: "Calm rooms made for rest after beach days.", scene: "room", image: resortImages.bedroom },
           { title: "Bathroom", description: "Clean, simple comforts for every guest.", scene: "room", image: resortImages.bathroom },
           { title: "Balcony", description: "A quiet corner for sea air and slower mornings.", scene: "coast", image: resortImages.balcony },
