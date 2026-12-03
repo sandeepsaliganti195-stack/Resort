@@ -159,7 +159,7 @@ export const resortPages: Record<ResortPageKey, ResortPageContent> = {
     title: "Room to slow down.",
     description: "A three-bedroom beachside homestay with relaxed shared spaces and the essentials for a comfortable coastal visit.",
     location: brandLocation,
-    heroImage: resortImages.homestay,
+    heroImage: resortImages.property,
     sections: [
       {
         eyebrow: "The homestay",
@@ -401,7 +401,7 @@ export const resortPages: Record<ResortPageKey, ResortPageContent> = {
     title: "Good food, easy evenings.",
     description: "Homemade food arrangements, room for personal preferences, and a rooftop coffee shop — planned with you ahead of time.",
     location: "Menus shared on enquiry",
-    heroImage: resortImages.food,
+    heroImage: resortImages.cafe,
     sections: [
       {
         eyebrow: "Homemade meals",
@@ -535,7 +535,7 @@ export const resortPages: Record<ResortPageKey, ResortPageContent> = {
     title: "Let Chirala set the pace.",
     description: "Use the homestay as a starting point for the beaches and coastal places nearby.",
     location: "Chirala coast & nearby beaches",
-    heroImage: resortImages.coastAerial,
+    heroImage: resortImages.coast,
     sections: [
       {
         eyebrow: "Nearby places",
@@ -650,7 +650,7 @@ export const resortPages: Record<ResortPageKey, ResortPageContent> = {
     title: "A homestay with room to be together.",
     description: `${brandName} is a beachside homestay in Chirala, bringing accommodation, homemade food, coastal experiences, and celebrations into one relaxed stay.`,
     location: "Chirala Beach · Andhra Pradesh, India",
-    heroImage: resortImages.homestay,
+    heroImage: resortImages.property,
     sections: [
       {
         eyebrow: "Our story",

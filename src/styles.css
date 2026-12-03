@@ -54,8 +54,8 @@
 
 :root {
   --radius: 0.25rem;
-  --font-editorial: "Playfair Display", "Times New Roman", serif;
-  --font-body: "Figtree", "Helvetica Neue", sans-serif;
+  --font-editorial: "Cormorant Garamond", "Palatino Linotype", "Book Antiqua", serif;
+  --font-body: "Plus Jakarta Sans", "Avenir Next", "Segoe UI", sans-serif;
   --sand: oklch(0.953 0.014 84.6);
   --cream: oklch(0.979 0.008 91.5);
   --ocean: oklch(0.535 0.086 199.1);
@@ -138,7 +138,11 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-body);
+    font-weight: 400;
+    letter-spacing: 0.005em;
     margin: 0;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
 
   button,
@@ -226,15 +230,17 @@
 
 .brand-wordmark strong {
   font-family: var(--font-editorial);
-  font-size: 1.15rem;
+  font-size: 1.28rem;
   font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 .brand-wordmark small {
   color: var(--palm);
-  font-size: 0.56rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-family: var(--font-body);
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
 }
 
 .desktop-navigation {
@@ -421,11 +427,18 @@
 .page-hero.scene--photo > .page-hero-veil {
   background:
     linear-gradient(
-      105deg,
-      rgba(247, 243, 234, 0.96) 0%,
-      rgba(247, 243, 234, 0.9) 40%,
-      rgba(247, 243, 234, 0.55) 68%,
-      rgba(12, 40, 48, 0.35) 100%
+      100deg,
+      rgba(8, 22, 30, 0.84) 0%,
+      rgba(8, 22, 30, 0.7) 30%,
+      rgba(8, 22, 30, 0.4) 54%,
+      rgba(8, 22, 30, 0.18) 74%,
+      rgba(8, 22, 30, 0.1) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(8, 22, 30, 0.28) 0%,
+      transparent 40%,
+      rgba(8, 22, 30, 0.4) 100%
     );
 }
 
@@ -464,6 +477,14 @@
   color: #fffaf2;
 }
 
+@media (max-width: 900px) {
+  .home-hero-content,
+  .page-hero-inner {
+    width: min(100% - 3rem, 76rem);
+    margin-inline: auto;
+  }
+}
+
 .hero-location,
 .page-hero-location {
   display: inline-flex;
@@ -493,7 +514,7 @@
   font-family: var(--font-editorial);
   font-size: clamp(3.4rem, 6.8vw, 6.4rem);
   font-weight: 600;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
   line-height: 0.98;
   text-shadow: 0 2px 24px rgba(8, 22, 30, 0.55);
 }
@@ -645,22 +666,33 @@
 }
 
 .home-introduction {
-  background: var(--cream);
+  background:
+    linear-gradient(180deg, color-mix(in oklab, var(--sand) 55%, var(--cream)), var(--cream) 48%, var(--cream));
 }
 
 .introduction-grid {
   display: grid;
-  grid-template-columns: 0.68fr 1.2fr 0.9fr;
-  align-items: start;
-  gap: clamp(1.5rem, 5vw, 5rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(2.25rem, 6vw, 5rem);
+}
+
+.introduction-copy {
+  max-width: 34rem;
+}
+
+.introduction-media {
+  display: grid;
+  gap: 0.9rem;
 }
 
 .eyebrow {
   display: block;
-  color: var(--terracotta);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  color: var(--ocean);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
   line-height: 1.5;
   text-transform: uppercase;
 }
@@ -675,12 +707,13 @@
 .wizard-screen h2,
 .urgent-booking h2,
 .plan-band-inner h2 {
-  margin: 0.7rem 0 1rem;
+  margin: 0.75rem 0 1.05rem;
   color: var(--deep-ocean);
   font-family: var(--font-editorial);
-  font-size: clamp(2rem, 3.5vw, 3.5rem);
-  font-weight: 500;
-  line-height: 1.12;
+  font-size: clamp(2.35rem, 4.2vw, 3.85rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
 }
 
 .introduction-grid p,
@@ -694,24 +727,107 @@
 .urgent-booking p,
 .plan-band-inner > div:first-child > p {
   color: var(--muted-foreground);
-  font-size: 0.96rem;
-  line-height: 1.8;
+  font-family: var(--font-body);
+  font-size: 1.04rem;
+  font-weight: 400;
+  letter-spacing: 0.005em;
+  line-height: 1.75;
+}
+
+.introduction-points {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem 1rem;
+  margin: 1.55rem 0 0;
+  padding: 1.15rem 0 0;
+  border-top: 1px solid color-mix(in oklab, var(--deep-ocean) 12%, transparent);
+  list-style: none;
+}
+
+.introduction-points li {
+  position: relative;
+  padding-left: 0.95rem;
+  color: var(--deep-ocean);
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.45;
+}
+
+.introduction-points li::before {
+  content: "";
+  position: absolute;
+  top: 0.55rem;
+  left: 0;
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background: var(--ocean);
+}
+
+.introduction-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1.5rem;
+  margin-top: 1.55rem;
 }
 
 .introduction-grid .scene {
-  min-height: 20rem;
-  margin-top: 0.5rem;
+  min-height: clamp(24rem, 44vw, 36rem);
+  margin-top: 0;
+  aspect-ratio: 4 / 5;
+  border: 1px solid color-mix(in oklab, var(--deep-ocean) 10%, transparent);
+}
+
+.introduction-media-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.45rem 1rem;
+}
+
+.introduction-caption {
+  margin: 0;
+  color: var(--deep-ocean);
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.introduction-caption--soft {
+  color: var(--muted-foreground);
+  font-weight: 500;
 }
 
 .text-link {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  margin-top: 0.65rem;
+  margin-top: 0;
   color: var(--ocean);
-  font-size: 0.84rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
   font-weight: 600;
+  letter-spacing: 0.01em;
   text-decoration: none;
+  transition: color 160ms ease, gap 160ms ease;
+}
+
+.text-link--muted {
+  color: var(--deep-ocean);
+}
+
+.text-link--muted:hover {
+  color: var(--ocean);
+}
+
+.text-link:hover {
+  color: var(--deep-ocean);
+  gap: 0.55rem;
 }
 
 .content-section {
@@ -1043,93 +1159,94 @@
 .page-hero {
   position: relative;
   display: flex;
-  min-height: 27rem;
+  min-height: min(32rem, 68svh);
   align-items: center;
   overflow: hidden;
-  background: linear-gradient(112deg, var(--cream) 0%, var(--sand) 57%, color-mix(in oklab, var(--ocean) 56%, var(--sand)) 100%);
+  background: var(--deep-ocean);
+}
+
+.page-hero-photo {
+  object-position: center 40%;
 }
 
 .page-hero-inner {
   position: relative;
   z-index: 2;
-  width: min(100% - 3rem, 76rem);
-  margin: 0 auto;
-  padding-block: 4.5rem;
+  width: min(100% - 3rem, 38rem);
+  max-width: min(100% - 3rem, 76rem);
+  margin: 0 0 0 max(1.5rem, calc((100vw - 76rem) / 2));
+  padding-block: 4.8rem 5.2rem;
+  color: #fffaf2;
 }
 
-.page-hero-panel {
-  max-width: 40rem;
-  padding: 1.5rem 1.45rem 1.6rem;
-  border: 1px solid color-mix(in oklab, var(--deep-ocean) 10%, transparent);
-  background: rgba(247, 243, 234, 0.92);
-  backdrop-filter: blur(12px);
-  box-shadow: 0 1rem 2rem rgba(16, 40, 48, 0.12);
-}
-
-.page-hero-panel .eyebrow,
-.page-hero-panel h1,
-.page-hero-panel > p,
-.page-hero-panel .page-hero-location,
-.page-hero-panel .breadcrumbs,
-.page-hero-panel .breadcrumbs a {
-  color: var(--deep-ocean);
-}
-
-.page-hero-panel > p {
-  color: color-mix(in oklab, var(--deep-ocean) 78%, var(--charcoal));
-}
-
-.page-hero-panel .page-hero-location {
-  color: var(--palm);
+.page-hero .eyebrow {
+  color: #f0e6d2;
+  text-shadow: 0 1px 10px rgba(8, 22, 30, 0.45);
 }
 
 .page-hero .scene-label {
-  color: var(--deep-ocean);
-  background: color-mix(in oklab, var(--cream) 78%, transparent);
+  color: #fffaf2;
+  background: color-mix(in oklab, var(--deep-ocean) 72%, transparent);
 }
 
 .breadcrumbs {
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  margin-bottom: 2.2rem;
-  color: var(--muted-foreground);
+  margin-bottom: 1.8rem;
+  color: rgba(255, 250, 242, 0.72);
+  font-family: var(--font-body);
   font-size: 0.7rem;
 }
 
 .breadcrumbs a {
-  color: var(--deep-ocean);
+  color: #fffaf2;
   text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+  color: #f0e6d2;
 }
 
 .breadcrumbs svg {
   width: 0.8rem;
   height: 0.8rem;
+  opacity: 0.75;
 }
 
 .page-hero h1 {
   max-width: 15ch;
-  margin: 0.6rem 0 0.8rem;
-  color: var(--deep-ocean);
+  margin: 0.55rem 0 0.85rem;
+  color: #fffaf2;
   font-family: var(--font-editorial);
   font-size: clamp(2.7rem, 5vw, 5rem);
-  font-weight: 500;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   line-height: 1.05;
+  text-shadow: 0 2px 24px rgba(8, 22, 30, 0.55);
 }
 
 .page-hero-inner > p {
-  max-width: 43rem;
-  margin: 0 0 1.3rem;
-  color: color-mix(in oklab, var(--deep-ocean) 80%, var(--cream));
-  font-size: 0.97rem;
-  line-height: 1.8;
+  max-width: 36rem;
+  margin: 0 0 1.25rem;
+  color: #f3ebe0;
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  line-height: 1.75;
+  text-shadow: 0 1px 14px rgba(8, 22, 30, 0.5);
 }
 
 .page-hero-location {
-  color: var(--palm);
+  color: #f0e6d2;
+  font-family: var(--font-body);
   font-size: 0.7rem;
   letter-spacing: 0.01em;
   text-transform: none;
+  text-shadow: 0 1px 10px rgba(8, 22, 30, 0.45);
+}
+
+.page-hero .page-hero-location {
+  color: #f0e6d2;
 }
 
 .content-section:nth-of-type(even) {
@@ -1996,16 +2113,12 @@
   }
 
   .introduction-grid {
-    grid-template-columns: 1fr 1.2fr;
-    gap: 1.5rem 2.5rem;
-  }
-
-  .introduction-grid > .eyebrow {
-    grid-column: 1 / -1;
+    grid-template-columns: 1fr 1.05fr;
+    gap: 1.75rem 2.25rem;
   }
 
   .introduction-grid .scene {
-    min-height: 17rem;
+    min-height: 18rem;
   }
 
   .resort-card-grid {
@@ -2076,7 +2189,8 @@
     background: var(--deep-ocean);
   }
 
-  .home-hero.scene--photo > .home-hero-veil {
+  .home-hero.scene--photo > .home-hero-veil,
+  .page-hero.scene--photo > .page-hero-veil {
     background:
       linear-gradient(
         180deg,
@@ -2103,9 +2217,9 @@
     font-size: 0.9rem;
   }
 
-  .page-hero-panel {
-    max-width: none;
-    padding: 1.2rem 1.05rem 1.3rem;
+  .page-hero-inner {
+    width: min(100% - 2rem, 76rem);
+    margin-inline: auto;
   }
 
   .hero-side-note {
@@ -2134,12 +2248,26 @@
     grid-template-columns: 1fr;
   }
 
-  .introduction-grid > .eyebrow {
-    grid-column: auto;
+  .introduction-copy {
+    max-width: none;
+  }
+
+  .introduction-points {
+    grid-template-columns: 1fr;
   }
 
   .introduction-grid .scene {
-    min-height: 15rem;
+    min-height: 18rem;
+    aspect-ratio: 5 / 4;
+  }
+
+  .introduction-media {
+    order: -1;
+  }
+
+  .introduction-media-meta {
+    flex-direction: column;
+    gap: 0.3rem;
   }
 
   .section-heading--row {

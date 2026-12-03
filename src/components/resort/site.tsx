@@ -282,18 +282,16 @@ function PageHero({ content }: { content: ResortPageContent }): ReactNode {
       <img className="scene-photo page-hero-photo" src={heroImage} alt="" />
       <span className="scene-veil page-hero-veil" aria-hidden="true" />
       <div className="page-hero-inner">
-        <div className="page-hero-panel">
-          <div className="breadcrumbs">
-            <Link to="/">Resort</Link>
-            <ChevronRight aria-hidden="true" />
-            <span>{content.eyebrow}</span>
-          </div>
-          <span className="eyebrow">{content.eyebrow}</span>
-          <h1>{content.title}</h1>
-          <p>{content.description}</p>
-          <div className="page-hero-location">
-            <MapPin aria-hidden="true" /> {content.location}
-          </div>
+        <div className="breadcrumbs">
+          <Link to="/">Resort</Link>
+          <ChevronRight aria-hidden="true" />
+          <span>{content.eyebrow}</span>
+        </div>
+        <span className="eyebrow">{content.eyebrow}</span>
+        <h1>{content.title}</h1>
+        <p>{content.description}</p>
+        <div className="page-hero-location">
+          <MapPin aria-hidden="true" /> {content.location}
         </div>
       </div>
     </section>
@@ -617,22 +615,39 @@ export function HomePage(): ReactNode {
 
       <section className="home-introduction">
         <div className="content-container introduction-grid">
-          <span className="eyebrow">A slower kind of coastal stay</span>
-          <div>
+          <div className="introduction-copy">
+            <span className="eyebrow">A slower kind of coastal stay</span>
             <h2>
               Come for the coast.
               <br />
               Stay for the feeling.
             </h2>
             <p>
-              {brandName} brings a three-bedroom homestay, homemade food arrangements, beach experiences, and small
-              celebrations together in Chirala.
+              {brandName} is a three-bedroom beachside homestay in Chirala — a calm base for homemade meals, sea-air
+              mornings, and celebrations planned at your pace.
             </p>
-            <Link to="/about" className="text-link">
-              A little about us <ArrowRight aria-hidden="true" />
-            </Link>
+            <ul className="introduction-points" aria-label="What to expect">
+              <li>Three bedrooms</li>
+              <li>Homemade Andhra meals</li>
+              <li>Steps from the beach</li>
+              <li>Enquiry-led stays</li>
+            </ul>
+            <div className="introduction-actions">
+              <Link to="/about" className="text-link">
+                A little about us <ArrowRight aria-hidden="true" />
+              </Link>
+              <Link to="/stay" className="text-link text-link--muted">
+                Explore the stay <ArrowRight aria-hidden="true" />
+              </Link>
+            </div>
           </div>
-          <Scene variant="stay" label="Chirala coastal stay" image={resortImages.property} />
+          <div className="introduction-media">
+            <Scene variant="stay" label="Chirala coastal stay" image={resortImages.property} />
+            <div className="introduction-media-meta">
+              <p className="introduction-caption">Near Chirala Beach · Andhra Pradesh</p>
+              <p className="introduction-caption introduction-caption--soft">Whole-home stay · Sleeps 6–8</p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1102,7 +1117,7 @@ export function BookingPage(): ReactNode {
           description:
             "A guided stay planner. Share your preferences, then enquire — we confirm availability and pricing personally.",
           location: "Enquiry-led · Quote on request",
-          heroImage: resortImages.homestay,
+          heroImage: resortImages.property,
           sections: [],
         }}
       />
